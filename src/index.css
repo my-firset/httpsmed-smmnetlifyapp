@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Cairo', sans-serif;
+}
+
+[dir="rtl"] {
+  text-align: right;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Default Theme: Obsidian Gold (Updated with Black BG) */
+:root, [data-theme='obsidian-gold'] {
+  --color-background: 0 0 0; /* Black */
+  --color-background-light: 23 23 23; /* neutral-900 */
+  --color-primary: 212 175 55; /* Gold */
+  --color-secondary: 251 191 36; /* Amber-400 */
+  --color-text: 241 245 249; /* slate-100 */
+  --color-text-dim: 148 163 184; /* slate-400 */
+  --color-border: 64 64 64; /* neutral-700 */
+}
+
+/* New Theme: Cosmic Purple */
+[data-theme='cosmic-purple'] {
+  --color-background: 23 23 23; /* neutral-900 */
+  --color-background-light: 38 38 38; /* neutral-800 */
+  --color-primary: 168 85 247; /* purple-500 */
+  --color-secondary: 236 72 153; /* pink-500 */
+  --color-text: 245 245 245; /* neutral-100 */
+  --color-text-dim: 163 163 163; /* neutral-400 */
+  --color-border: 64 64 64; /* neutral-700 */
+}
+
+/* New Theme: Emerald Night */
+[data-theme='emerald-night'] {
+  --color-background: 17 24 39; /* gray-900 */
+  --color-background-light: 31 41 55; /* gray-800 */
+  --color-primary: 16 185 129; /* emerald-500 */
+  --color-secondary: 14 165 233; /* sky-500 */
+  --color-text: 229 231 235; /* gray-200 */
+  --color-text-dim: 156 163 175; /* gray-400 */
+  --color-border: 55 65 81; /* gray-700 */
+}
+
+body {
+  background-color: rgb(var(--color-background));
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: background-image 0.5s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+/* Custom Prose styles for theme consistency */
+.prose-invert a {
+  color: rgb(var(--color-primary));
+  transition: color 0.2s ease-in-out;
+}
+.prose-invert a:hover {
+  color: rgb(var(--color-secondary));
+}
+.prose-invert code {
+  color: rgb(var(--color-secondary));
+}
+.prose-invert blockquote {
+  border-left-color: rgb(var(--color-border));
+  color: rgb(var(--color-text-dim));
+}
+.prose-invert h1, .prose-invert h2, .prose-invert h3, .prose-invert h4 {
+    color: rgb(var(--color-text));
+}
